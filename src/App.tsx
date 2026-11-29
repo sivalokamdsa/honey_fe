@@ -7,10 +7,11 @@ import Intro from "./pages/intro";
 import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import Admin from "./pages/Admin";
+import Contact from "./pages/Contact";
 // import RequireAuth from "./auth/RequireAuth";
 
 // Access rules:
-//   public      : /, /intro, /register, /login
+//   public      : /, /intro, /register, /login, /contact
 //   any user    : /beekeeping, /beekeeping2, /checkout
 //   admin only  : /admin
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
       <Route path="/intro" element={<Intro />} />
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/contact" element={<Contact />} />
 
       <Route
         path="/beekeeping"

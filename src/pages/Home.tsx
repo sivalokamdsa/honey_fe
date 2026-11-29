@@ -1,5 +1,5 @@
 import SiteNav, { type SectionLink } from "../components/SiteNav";
-import Header from "./Header";
+import Header from "../components/Header";
 import { beautyTips, hairCareIntro } from "../data/beauty";
 import { recipes } from "../data/recipes";
 import { remedyGroups, remedyIntro } from "../data/remedies";

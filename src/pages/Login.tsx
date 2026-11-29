@@ -5,7 +5,7 @@ import { ApiError } from "../api/registrations";
 import { useAuth } from "../auth/useAuth";
 import SiteNav from "../components/SiteNav";
 import "./Register.css";
-import Header from "./Header";
+import Header from "../components/Header";
 
 /** Only allow in-app redirects, never off-site URLs. */
 function safeReturnPath(from: unknown): string {

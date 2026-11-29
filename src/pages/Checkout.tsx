@@ -16,6 +16,7 @@ import {
 import { loadRazorpay } from "../lib/razorpay";
 import "./Checkout.css";
 import { sampleProducts } from "../data/products";
+import Header from "../components/Header";
 const CART_KEY = "honey-cart";
 
 /** Cart is productId -> quantity. Stored per browser, so it survives reloads. */
@@ -135,7 +136,9 @@ export default function Checkout() {
 
       // Only an order still awaiting payment can be charged.
       if (order.status !== "created" || order.totalPaise <= 0) {
-        throw new Error("This order can no longer be paid. Please start again.");
+        throw new Error(
+          "This order can no longer be paid. Please start again.",
+        );
       }
       const internalOrderId = order.orderId;
 
@@ -202,14 +205,17 @@ export default function Checkout() {
   return (
     <>
       <SiteNav />
-
-      <header className="hero">
+      <Header>
+        <h1>చెక్అవుట్</h1>
+        <p className="tag">Checkout · Secure payment via Razorpay</p>
+      </Header>
+      {/* <header className="hero">
         <div className="hero-inner">
           <div className="hero-drop" />
           <h1>చెక్అవుట్</h1>
           <p className="tag">Checkout · Secure payment via Razorpay</p>
         </div>
-      </header>
+      </header> */}
 
       <main>
         {success ? (

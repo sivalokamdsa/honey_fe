@@ -1,0 +1,97 @@
+.contact-card {
+  background: var(--card-bg);
+  border: 1px solid var(--honey-line);
+  border-radius: 14px;
+  padding: 28px 24px;
+  margin: -32px auto 0; /* card overlaps the hero slightly, like Register */
+  max-width: 720px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 10px 30px rgba(59, 38, 18, 0.08);
+}
+
+/* Stacked on phones, side by side on desktop (see media query below). */
+.contact-selects {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.contact-field label {
+  display: block;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--honey-maroon);
+  margin-bottom: 6px;
+}
+.contact-field select {
+  width: 100%;
+  font: inherit;
+  font-size: 16px; /* 16px+ stops iPhone zooming in on tap */
+  padding: 12px 14px;
+  border: 1px solid var(--honey-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--honey-dark);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.contact-field select:focus {
+  outline: none;
+  border-color: var(--honey-gold);
+  box-shadow: 0 0 0 3px rgba(232, 167, 61, 0.25);
+}
+.contact-field select:disabled {
+  background: #f5ede0;
+  color: #8a7154;
+  cursor: not-allowed;
+}
+
+.contact-address {
+  border-top: 1px dashed var(--honey-line);
+  padding-top: 22px;
+  min-height: 140px;
+  overflow-wrap: anywhere;
+}
+.contact-address h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.contact-address p {
+  margin-bottom: 14px;
+}
+.contact-label {
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--honey-comb);
+}
+.form-error {
+  background: #fbebe8;
+  border-left: 4px solid var(--honey-maroon);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--honey-maroon);
+  margin-bottom: 16px;
+}
+.contact-muted {
+  color: #8a7154;
+  font-size: 15px;
+}
+
+@media (min-width: 600px) {
+  .contact-card {
+    padding: 36px 40px;
+  }
+  .contact-selects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}

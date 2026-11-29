@@ -45,6 +45,7 @@ export default function SiteNav({ sections = [] }: Props) {
         <NavLink to="/intro">Index</NavLink>
         <NavLink to="/checkout">Checkout</NavLink>
         <NavLink to="/register">నమోదు · Register</NavLink>
+        <NavLink to="/contact">సంప్రదించండి · Contact</NavLink>
         {user ? (
           <>
             {user.role === "admin" && <NavLink to="/admin">Admin</NavLink>}

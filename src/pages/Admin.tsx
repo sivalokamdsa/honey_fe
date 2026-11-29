@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
-import {
-  fetchRegistrations,
-  type AdminRegistration,
-} from "../api/admin";
+import { fetchRegistrations, type AdminRegistration } from "../api/admin";
 import { ApiError } from "../api/registrations";
 import SiteNav from "../components/SiteNav";
 import "./Register.css";
 import "./Admin.css";
+import Header from "../components/Header";
 
 export default function Admin() {
   const [rows, setRows] = useState<AdminRegistration[] | null>(null);
@@ -19,7 +17,9 @@ export default function Admin() {
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === "AbortError") return;
         setError(
-          err instanceof ApiError ? err.message : "Could not load registrations.",
+          err instanceof ApiError
+            ? err.message
+            : "Could not load registrations.",
         );
       });
     return () => controller.abort();
@@ -29,7 +29,10 @@ export default function Admin() {
     <>
       <SiteNav />
 
-      <header className="hero">
+      <Header>
+        <p className="tag">Registrations received on the site.</p>
+      </Header>
+      {/* <header className="hero">
         <div className="hero-inner">
           <div className="hero-drop" />
           <div className="hero-eyebrow">
@@ -40,7 +43,7 @@ export default function Admin() {
           <h1>Admin</h1>
           <p className="tag">Registrations received on the site.</p>
         </div>
-      </header>
+      </header> */}
 
       <main>
         <div className="register-card admin-card">
