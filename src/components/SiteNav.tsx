@@ -40,12 +40,13 @@ export default function SiteNav({ sections = [] }: Props) {
       <div id="logo">
         <img src="/logo.png" alt="" />
       </div>
+
       <div className="site-nav-inner">
         <NavLink to="/">హోమ్ · Home</NavLink>
         <NavLink to="/intro">Index</NavLink>
         <NavLink to="/checkout">Checkout</NavLink>
-        <NavLink to="/register">నమోదు · Register</NavLink>
-        <NavLink to="/contact">సంప్రదించండి · Contact</NavLink>
+
+        <NavLink to="/contact">Service Areas</NavLink>
         {user ? (
           <>
             {user.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
@@ -57,7 +58,10 @@ export default function SiteNav({ sections = [] }: Props) {
             </button>
           </>
         ) : (
-          <NavLink to="/login">లాగిన్ · Login</NavLink>
+          <>
+            <NavLink to="/register">నమోదు · Register</NavLink>
+            <NavLink to="/login">లాగిన్ · Login</NavLink>
+          </>
         )}
         <button
           type="button"
@@ -103,6 +107,9 @@ export default function SiteNav({ sections = [] }: Props) {
               <NavLink to="/beekeeping2">తేనెటీగల పెంపకం2</NavLink>
             </div>
           </div>
+        </div>
+        <div id="whatsapp">
+          <a href="https://wa.me/918074716323">WhatsApp Us</a>
         </div>
       </div>
     </nav>

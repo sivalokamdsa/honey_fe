@@ -1,8 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from "react";
-import {
-  fetchContactStates,
-  type ContactState,
-} from "../api/contacts";
+import { fetchContactStates, type ContactState } from "../api/contacts";
 import { ApiError } from "../api/registrations";
 import Header from "../components/Header";
 import SiteNav from "../components/SiteNav";
@@ -61,7 +58,7 @@ export default function Contact() {
     <>
       <SiteNav />
       <Header>
-        <p className="tag">మమ్మల్ని సంప్రదించండి · Contact Us</p>
+        <p className="tag">Service Areas</p>
       </Header>
 
       <main>
