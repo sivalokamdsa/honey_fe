@@ -109,7 +109,12 @@ export default function SiteNav({ sections = [] }: Props) {
           </div>
         </div>
         <div id="whatsapp">
-          <a href="https://wa.me/918074716323">WhatsApp Us</a>
+          <a
+            href="https://wa.me/918074716323?text=Hi, Let me know the details about honey"
+            target="_blank"
+          >
+            WhatsApp Us
+          </a>
         </div>
       </div>
     </nav>
