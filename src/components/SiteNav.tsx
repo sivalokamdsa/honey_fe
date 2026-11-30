@@ -43,58 +43,54 @@ export default function SiteNav({ sections = [] }: Props) {
 
       <div className="site-nav-inner">
         <NavLink to="/">హోమ్ · Home</NavLink>
-        <div
-          id="site-nav-links"
-          className={`nav-links${open ? " is-open" : ""}`}
-          onClick={closeOnLinkClick}
-        >
-          {/* Opens on hover (CSS :hover) and on keyboard focus (:focus-within). */}
-          {sections.length > 0 && (
-            <div className="nav-menu">
-              <button type="button" className="nav-menu-trigger">
-                విషయసూచిక · Contents ▾
-              </button>
-              <div className="nav-submenu">
-                {sections.map((s) => (
-                  <a
-                    key={s.id}
-                    href={`#${s.id}`}
-                    onClick={scrollToSection(s.id)}
-                  >
-                    {s.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
 
-          <div className="nav-menu">
-            <button type="button" className="nav-menu-trigger">
-              తేనెటీగల పెంపకం ▾
-            </button>
-            <div className="nav-submenu">
-              <NavLink to="/beekeeping">తేనెటీగల పెంపకం1</NavLink>
-              <NavLink to="/beekeeping2">తేనెటీగల పెంపకం2</NavLink>
-            </div>
-          </div>
-        </div>
         {user ? (
           <>
-            {user.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
             <NavLink to="/intro">Index</NavLink>
+
+            {user.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
+            <div
+              id="site-nav-links"
+              className={`nav-links${open ? " is-open" : ""}`}
+              onClick={closeOnLinkClick}
+            >
+              {/* Opens on hover (CSS :hover) and on keyboard focus (:focus-within). */}
+              {sections.length > 0 && (
+                <div className="nav-menu">
+                  <button type="button" className="nav-menu-trigger">
+                    విషయసూచిక · Contents ▾
+                  </button>
+                  <div className="nav-submenu">
+                    {sections.map((s) => (
+                      <a
+                        key={s.id}
+                        href={`#${s.id}`}
+                        onClick={scrollToSection(s.id)}
+                      >
+                        {s.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            <div className="nav-menu">
+              <button type="button" className="nav-menu-trigger">
+                తేనెటీగల పెంపకం ▾
+              </button>
+              <div className="nav-submenu">
+                <NavLink to="/beekeeping">తేనెటీగల పెంపకం1</NavLink>
+                <NavLink to="/beekeeping2">తేనెటీగల పెంపకం2</NavLink>
+              </div>
+            </div>
             <NavLink to="/contact">Service Areas</NavLink>
             <NavLink to="/checkout">Checkout</NavLink>
 
             <div className="nav-menu">
+              <span className="nav-user" title={user.phone}>
+                {user.fullName}
+              </span>
               <div className="nav-submenu">
-                <button type="button" className="nav-menu-trigger">
-                  <span className="nav-user" title={user.phone}>
-                    {user.fullName}
-                  </span>
-                </button>
-                <button type="button" className="nav-logout" onClick={onLogout}>
-                  Logout
-                </button>
                 <div id="whatsapp">
                   <a
                     href="https://wa.me/918074716323?text=Hi, Let me know the details about honey"
@@ -103,6 +99,9 @@ export default function SiteNav({ sections = [] }: Props) {
                     WhatsApp Us
                   </a>
                 </div>
+                <button type="button" className="nav-logout" onClick={onLogout}>
+                  Logout
+                </button>
               </div>
             </div>
           </>
