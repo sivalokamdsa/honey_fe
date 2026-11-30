@@ -1,6 +1,35 @@
 import { ApiError } from "./registrations";
 import type { Session } from "../lib/session";
 
+/**
+ * Accepts both response shapes the backend may send:
+ *   { token, user: { id, fullName, phone, role } }
+ *   { token, id, fullName, phone, role, expiresAt }   (flat)
+ * and returns the nested Session the rest of the app stores and reads.
+ */
+function toSession(raw: unknown, status: number): Session {
+  const r = (raw ?? {}) as Record<string, unknown>;
+  const u = (
+    r.user && typeof r.user === "object" ? r.user : r
+  ) as Record<string, unknown>;
+
+  const token = typeof r.token === "string" ? r.token : "";
+  if (!token || typeof u.id !== "string") {
+    throw new ApiError("Unexpected response from the server.", status);
+  }
+
+  return {
+    token,
+    user: {
+      id: u.id,
+      fullName: String(u.fullName ?? ""),
+      phone: String(u.phone ?? ""),
+      // The server sends "USER" / "ADMIN"; compare case-insensitively.
+      role: String(u.role ?? "").toLowerCase() === "admin" ? "admin" : "user",
+    },
+  };
+}
+
 export type LoginInput = {
   phone: string;
   password: string;
@@ -26,7 +55,7 @@ export async function login(input: LoginInput): Promise<Session> {
     );
   }
 
-  if (res.ok) return res.json();
+  if (res.ok) return toSession(await res.json(), res.status);
 
   const problem = await res.json().catch(() => ({}));
   throw new ApiError(
