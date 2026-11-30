@@ -86,23 +86,23 @@ export default function SiteNav({ sections = [] }: Props) {
             <NavLink to="/checkout">Checkout</NavLink>
 
             <div className="nav-menu">
-              <button type="button" className="nav-menu-trigger">
-                <span className="nav-user" title={user.phone}>
-                  {user.fullName}
-                </span>
-              </button>
               <div className="nav-submenu">
+                <button type="button" className="nav-menu-trigger">
+                  <span className="nav-user" title={user.phone}>
+                    {user.fullName}
+                  </span>
+                </button>
                 <button type="button" className="nav-logout" onClick={onLogout}>
                   Logout
                 </button>
-              </div>
-              <div id="whatsapp">
-                <a
-                  href="https://wa.me/918074716323?text=Hi, Let me know the details about honey"
-                  target="_blank"
-                >
-                  WhatsApp Us
-                </a>
+                <div id="whatsapp">
+                  <a
+                    href="https://wa.me/918074716323?text=Hi, Let me know the details about honey"
+                    target="_blank"
+                  >
+                    WhatsApp Us
+                  </a>
+                </div>
               </div>
             </div>
           </>
