@@ -5,9 +5,9 @@ export default function Header({ children }: { children?: React.ReactNode }) {
     <>
       <header className="hero" id="top">
         <div className="hero-inner">
-          {/* <div id="logo">
+          <div id="logo">
             <img src="../../logo.png" alt="" />
-          </div> */}
+          </div>
           <h1>తేనె</h1>
           {children}
         </div>
