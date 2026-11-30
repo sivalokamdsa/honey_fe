@@ -8,6 +8,7 @@ import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import Admin from "./pages/Admin";
 import Contact from "./pages/Contact";
+import RequireAuth from "./auth/RequireAuth";
 // import RequireAuth from "./auth/RequireAuth";
 
 // Access rules:
@@ -26,34 +27,34 @@ export default function App() {
       <Route
         path="/beekeeping"
         element={
-          // <RequireAuth>
-          <BeeKeeping />
-          // </RequireAuth>
+          <RequireAuth>
+            <BeeKeeping />
+          </RequireAuth>
         }
       />
       <Route
         path="/beekeeping2"
         element={
-          // <RequireAuth>
-          <BeeKeeping2 />
-          // </RequireAuth>
+          <RequireAuth>
+            <BeeKeeping2 />
+          </RequireAuth>
         }
       />
       <Route
         path="/checkout"
         element={
-          // <RequireAuth>
-          <Checkout />
-          // </RequireAuth>
+          <RequireAuth>
+            <Checkout />
+          </RequireAuth>
         }
       />
 
       <Route
         path="/admin"
         element={
-          // <RequireAuth role="admin">
-          <Admin />
-          // </RequireAuth>
+          <RequireAuth role="admin">
+            <Admin />
+          </RequireAuth>
         }
       />
     </Routes>
