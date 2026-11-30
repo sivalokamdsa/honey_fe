@@ -43,36 +43,6 @@ export default function SiteNav({ sections = [] }: Props) {
 
       <div className="site-nav-inner">
         <NavLink to="/">హోమ్ · Home</NavLink>
-        <NavLink to="/intro">Index</NavLink>
-        <NavLink to="/checkout">Checkout</NavLink>
-
-        <NavLink to="/contact">Service Areas</NavLink>
-        {user ? (
-          <>
-            {user.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
-            <span className="nav-user" title={user.phone}>
-              {user.fullName}
-            </span>
-            <button type="button" className="nav-logout" onClick={onLogout}>
-              Logout
-            </button>
-          </>
-        ) : (
-          <>
-            <NavLink to="/register">నమోదు · Register</NavLink>
-            <NavLink to="/login">లాగిన్ · Login</NavLink>
-          </>
-        )}
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="site-nav-links"
-          onClick={() => setOpen((o) => !o)}
-        >
-          ☰ మెనూ · Menu
-        </button>
-
         <div
           id="site-nav-links"
           className={`nav-links${open ? " is-open" : ""}`}
@@ -108,14 +78,64 @@ export default function SiteNav({ sections = [] }: Props) {
             </div>
           </div>
         </div>
-        <div id="whatsapp">
-          <a
-            href="https://wa.me/918074716323?text=Hi, Let me know the details about honey"
-            target="_blank"
-          >
-            WhatsApp Us
-          </a>
-        </div>
+        {user ? (
+          <>
+            {user.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
+            <NavLink to="/intro">Index</NavLink>
+            <NavLink to="/contact">Service Areas</NavLink>
+            <NavLink to="/checkout">Checkout</NavLink>
+
+            <div className="nav-menu">
+              <button type="button" className="nav-menu-trigger">
+                <span className="nav-user" title={user.phone}>
+                  {user.fullName}
+                </span>
+              </button>
+              <div className="nav-submenu">
+                <button type="button" className="nav-logout" onClick={onLogout}>
+                  Logout
+                </button>
+              </div>
+              <div id="whatsapp">
+                <a
+                  href="https://wa.me/918074716323?text=Hi, Let me know the details about honey"
+                  target="_blank"
+                >
+                  WhatsApp Us
+                </a>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="nav-menu">
+              <button type="button" className="nav-menu-trigger">
+                Account ▾
+              </button>
+              <div className="nav-submenu">
+                <NavLink to="/register">నమోదు · Register</NavLink>
+                <NavLink to="/login">లాగిన్ · Login</NavLink>
+                <div id="whatsapp">
+                  <a
+                    href="https://wa.me/918074716323?text=Hi, Let me know the details about honey"
+                    target="_blank"
+                  >
+                    WhatsApp Us
+                  </a>
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="site-nav-links"
+          onClick={() => setOpen((o) => !o)}
+        >
+          ☰ మెనూ · Menu
+        </button>
       </div>
     </nav>
   );
