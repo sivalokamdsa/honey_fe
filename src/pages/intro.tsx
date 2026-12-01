@@ -5,12 +5,21 @@ import "./intro.css";
 
 const sections: SectionLink[] = [
   { id: "toc", label: "విషయ సూచిక" },
-  ...Array.from({ length: 16 }, (_, i) => ({
-    id: `page${i + 1}`,
-    label: `పేజీ ${i + 1}`,
-  })),
+  // ...Array.from({ length: 16 }, (_, i) => ({
+  //   id: `page${i + 1}`,
+  //   label: `పేజీ ${i + 1}`,
+  // })),
 ];
 
+// const sections: SectionLink[] = [
+//   { id: "intro", label: "పరిచయం" },
+//   { id: "making", label: "తయారీ విధానం" },
+//   { id: "history", label: "చరిత్ర" },
+//   { id: "nutrition", label: "పోషకాహారం" },
+//   { id: "recipes", label: "తేనె పానీయాలు" },
+//   { id: "remedies", label: "ఔషధ ప్రయోగాలు" },
+//   { id: "beauty", label: "సౌందర్యం" },
+// ];
 // Which route renders each book page. BeeKeeping has pages 1–25 and 27–40;
 // BeeKeeping2 has pages 47–51. Anything else has no page in the app.
 function pageRoute(n: number): string | null {
