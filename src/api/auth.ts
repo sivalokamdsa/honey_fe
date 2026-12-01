@@ -1,4 +1,5 @@
 import { ApiError } from "./registrations";
+import { authHeaders, notifyIfUnauthorized } from "./client";
 import type { Session } from "../lib/session";
 
 /**
@@ -60,6 +61,43 @@ export async function login(input: LoginInput): Promise<Session> {
   const problem = await res.json().catch(() => ({}));
   throw new ApiError(
     problem.detail ?? "Something went wrong. Please try again.",
+    res.status,
+    problem.errors ?? {},
+  );
+}
+
+export type ChangePasswordInput = {
+  currentPassword: string;
+  newPassword: string;
+};
+
+/**
+ * POST /api/v1/auth/change-password. Requires the logged-in user's token.
+ * A 401 is passed to notifyIfUnauthorized, which logs the user out.
+ */
+export async function changePassword(
+  input: ChangePasswordInput,
+): Promise<void> {
+  let res: Response;
+  try {
+    res = await fetch("/api/v1/auth/change-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify(input),
+    });
+  } catch {
+    throw new ApiError(
+      "Cannot reach the server. Check your internet and try again.",
+      0,
+    );
+  }
+
+  if (res.ok) return;
+
+  notifyIfUnauthorized(res);
+  const problem = await res.json().catch(() => ({}));
+  throw new ApiError(
+    problem.detail ?? "Could not change the password. Please try again.",
     res.status,
     problem.errors ?? {},
   );

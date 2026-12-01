@@ -91,6 +91,9 @@ export default function SiteNav({ sections = [] }: Props) {
                 {user.fullName}
               </span>
               <div className="nav-submenu">
+                <NavLink to="/change-password" onClick={() => setOpen(false)}>
+                  Change Password
+                </NavLink>
                 <div id="whatsapp">
                   <a
                     href="https://wa.me/919490681229?text=Hi, Let me know the details about honey"
