@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import SiteNav, { type SectionLink } from "../components/SiteNav";
 import "./intro.css";
 
-const menusections: SectionLink[] = [
+const sections: SectionLink[] = [
   { id: "toc", label: "విషయ సూచిక" },
   ...Array.from({ length: 16 }, (_, i) => ({
     id: `page${i + 1}`,
@@ -27,8 +27,7 @@ function PageLink({ page, children }: { page: string; children: ReactNode }) {
 }
 
 type Row = { no: string; te: string; en: string; page: string };
-const sections: SectionLink[] = [];
-console.log(sections);
+
 const tocRows: Row[] = [
   { no: "1", te: "తేనీటీగల పెంపకం - పరిచయం", en: "Introduction", page: "1" },
   { no: "2", te: "తేనీటీగల రకములు", en: "Types of honey bees", page: "5" },
@@ -151,7 +150,7 @@ const displayExtra = false;
 export default function Intro() {
   return (
     <>
-      <SiteNav sections={menusections} />
+      <SiteNav sections={sections} />
 
       <header className="hero">
         <div className="hero-inner">
