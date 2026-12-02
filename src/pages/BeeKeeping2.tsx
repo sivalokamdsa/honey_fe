@@ -18,7 +18,7 @@ export default function BeeKeeping2() {
         <p className="tag">Beekeeping.</p>
       </Header>
 
-      <header className="hero">
+      {/* <header className="hero">
         <div className="hero-inner">
           <div className="hero-drop" />
           <div className="hero-eyebrow">
@@ -29,7 +29,7 @@ export default function BeeKeeping2() {
           <h1>తేనెటీగల పెంపకం</h1>
           <p className="tag">Beekeeping.</p>
         </div>
-      </header>
+      </header> */}
 
       <main>
         <section id="page47">
