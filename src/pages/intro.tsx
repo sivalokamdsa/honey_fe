@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import SiteNav, { type SectionLink } from "../components/SiteNav";
 import "./intro.css";
+import Header from "../components/Header";
 
 const sections: SectionLink[] = [
   { id: "toc", label: "విషయ సూచిక" },
@@ -160,13 +161,18 @@ export default function Intro() {
   return (
     <>
       <SiteNav sections={sections} />
+      <Header>
+        {" "}
+        <h1>తేనీటీగల పెంపకం</h1>
+        <p className="en">Beekeeping Manual</p>
+      </Header>
 
-      <header className="hero">
+      {/* <header className="hero">
         <div className="hero-inner">
           <h1>తేనీటీగల పెంపకం</h1>
           <p className="en">Beekeeping Manual</p>
         </div>
-      </header>
+      </header> */}
 
       <main className="intro">
         <section id="toc" className="card">

@@ -1,6 +1,7 @@
 import SiteNav, { type SectionLink } from "../components/SiteNav";
 import "./Register.css";
 import { useScrollToPageParam } from "../hooks/useScrollToPageParam";
+import Header from "../components/Header";
 
 // One submenu entry per page section (page 26 does not exist in this book).
 const pageNumbers = [
@@ -17,8 +18,11 @@ export default function BeeKeeping() {
   return (
     <>
       <SiteNav sections={sections} />
-
-      <header className="hero">
+      <Header>
+        <h1> తేనెటీగల పెంపకం</h1>
+        <p className="tag">Beekeeping.</p>
+      </Header>
+      {/* <header className="hero">
         <div className="hero-inner">
           <div className="hero-drop" />
           <div className="hero-eyebrow">
@@ -29,7 +33,7 @@ export default function BeeKeeping() {
           <h1> తేనెటీగల పెంపకం</h1>
           <p className="tag">Beekeeping.</p>
         </div>
-      </header>
+      </header> */}
 
       <main>
         <section id="page1">

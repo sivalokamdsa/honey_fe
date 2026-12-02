@@ -7,6 +7,7 @@ import {
 } from "../api/registrations";
 import SiteNav from "../components/SiteNav";
 import "./Register.css";
+import Header from "../components/Header";
 
 type FieldErrors = Partial<Record<keyof RegistrationInput, string>>;
 
@@ -58,8 +59,13 @@ export default function Register() {
   return (
     <>
       <SiteNav />
-
-      <header className="hero">
+      <Header>
+        <h1>నమోదు చేసుకోండి</h1>
+        <p className="tag">
+          Register for the honey product. We will contact you with details.
+        </p>
+      </Header>
+      {/* <header className="hero">
         <div className="hero-inner">
           <div className="hero-drop" />
           <div className="hero-eyebrow">
@@ -72,7 +78,7 @@ export default function Register() {
             Register for the honey product. We will contact you with details.
           </p>
         </div>
-      </header>
+      </header> */}
 
       <main>
         <div className="register-card">
