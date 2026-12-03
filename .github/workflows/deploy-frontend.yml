@@ -37,4 +37,4 @@ jobs:
         run: |
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.VPS_PORT }}" \
-            dist/ "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/root/profile-setup/sites/honey/"
+            dist/ "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/honey.example.com/html/"
