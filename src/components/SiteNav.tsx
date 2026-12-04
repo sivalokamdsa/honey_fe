@@ -42,7 +42,7 @@ export default function SiteNav({ sections = [] }: Props) {
       </div> */}
 
       <div className="site-nav-inner">
-        <NavLink to="/">హోమ్ · Home</NavLink>
+        <NavLink to="/">హోమ్· Home</NavLink>
 
         <div
           id="site-nav-links"
@@ -109,7 +109,11 @@ export default function SiteNav({ sections = [] }: Props) {
                       WhatsApp Us
                     </a>
                   </div>
-                  <button type="button" className="nav-logout" onClick={onLogout}>
+                  <button
+                    type="button"
+                    className="nav-logout"
+                    onClick={onLogout}
+                  >
                     Logout
                   </button>
                 </div>
