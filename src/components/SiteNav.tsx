@@ -95,9 +95,6 @@ export default function SiteNav({ sections = [] }: Props) {
                   {user.fullName}
                 </span>
                 <div className="nav-submenu">
-                  <NavLink to="/my-orders" onClick={() => setOpen(false)}>
-                    My Orders
-                  </NavLink>
                   <NavLink to="/change-password" onClick={() => setOpen(false)}>
                     Change Password
                   </NavLink>
