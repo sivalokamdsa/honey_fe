@@ -7,6 +7,7 @@ import Intro from "./pages/intro";
 import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import Admin from "./pages/Admin";
+import AdminOrders from "./pages/AdminOrders";
 import Contact from "./pages/Contact";
 import ChangePassword from "./pages/ChangePassword";
 import RequireAuth from "./auth/RequireAuth";
@@ -14,7 +15,7 @@ import RequireAuth from "./auth/RequireAuth";
 // Access rules:
 //   public      : /, /intro, /register, /login, /contact
 //   any user    : /beekeeping, /beekeeping2, /checkout, /change-password
-//   admin only  : /admin
+//   admin only  : /admin, /admin/orders
 export default function App() {
   return (
     <Routes>
@@ -63,6 +64,14 @@ export default function App() {
         element={
           <RequireAuth role="admin">
             <Admin />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/admin/orders"
+        element={
+          <RequireAuth role="admin">
+            <AdminOrders />
           </RequireAuth>
         }
       />

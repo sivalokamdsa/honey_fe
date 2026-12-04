@@ -21,3 +21,25 @@
   color: var(--honey-maroon);
   font-weight: 600;
 }
+.admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+.admin-filters .field {
+  margin-bottom: 0;
+  flex: 1 1 160px;
+}
+.admin-filters select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--honey-line);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+.admin-clear {
+  flex: 0 0 auto;
+}

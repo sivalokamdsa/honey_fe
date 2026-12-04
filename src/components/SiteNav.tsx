@@ -53,7 +53,12 @@ export default function SiteNav({ sections = [] }: Props) {
             <>
               <NavLink to="/intro">Index</NavLink>
 
-              {user.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
+              {user.role === "admin" && (
+                <>
+                  <NavLink to="/admin">Admin</NavLink>
+                  <NavLink to="/admin/orders">Orders</NavLink>
+                </>
+              )}
               {/* Opens on hover (CSS :hover) and on keyboard focus (:focus-within). */}
               {sections.length > 0 && (
                 <div className="nav-menu">
