@@ -10,9 +10,10 @@ import type { Session } from "../lib/session";
  */
 function toSession(raw: unknown, status: number): Session {
   const r = (raw ?? {}) as Record<string, unknown>;
-  const u = (
-    r.user && typeof r.user === "object" ? r.user : r
-  ) as Record<string, unknown>;
+  const u = (r.user && typeof r.user === "object" ? r.user : r) as Record<
+    string,
+    unknown
+  >;
 
   const token = typeof r.token === "string" ? r.token : "";
   if (!token || typeof u.id !== "string") {
@@ -25,6 +26,9 @@ function toSession(raw: unknown, status: number): Session {
       id: u.id,
       fullName: String(u.fullName ?? ""),
       phone: String(u.phone ?? ""),
+      email: String(u.email ?? ""),
+      city: String(u.city ?? ""),
+
       // The server sends "USER" / "ADMIN"; compare case-insensitively.
       role: String(u.role ?? "").toLowerCase() === "admin" ? "admin" : "user",
     },
