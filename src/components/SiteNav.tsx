@@ -88,7 +88,6 @@ export default function SiteNav({ sections = [] }: Props) {
                 </div>
               </div>
               <NavLink to="/contact">Service Areas</NavLink>
-              <NavLink to="/checkout">Checkout</NavLink>
 
               <div className="nav-menu">
                 <span className="nav-user" title={user.phone}>
@@ -138,6 +137,8 @@ export default function SiteNav({ sections = [] }: Props) {
             </>
           )}
         </div>
+        <NavLink to="/checkout">Checkout</NavLink>
+
         <button
           type="button"
           className="nav-toggle"
