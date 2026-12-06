@@ -55,8 +55,8 @@ export default function SiteNav({ sections = [] }: Props) {
 
               {user.role === "admin" && (
                 <>
-                  <NavLink to="/admin">Admin</NavLink>
-                  <NavLink to="/admin/orders">Orders</NavLink>
+                  {/* <NavLink to="/admin">Admin</NavLink> */}
+                  <NavLink to="/admin/orders">All Orders</NavLink>
                 </>
               )}
               {/* Opens on hover (CSS :hover) and on keyboard focus (:focus-within). */}

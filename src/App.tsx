@@ -44,9 +44,9 @@ export default function App() {
       <Route
         path="/checkout"
         element={
-          <RequireAuth>
-            <Checkout />
-          </RequireAuth>
+          // <RequireAuth>
+          <Checkout />
+          // </RequireAuth>
         }
       />
 
