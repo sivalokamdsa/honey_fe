@@ -6,6 +6,7 @@ import {
 } from "../api/checkout";
 import { fetchProducts, type Product } from "../api/products";
 import { ApiError } from "../api/registrations";
+import { useAuth } from "../auth/useAuth";
 import SiteNav from "../components/SiteNav";
 import {
   formatINR,
@@ -45,12 +46,28 @@ export default function Checkout() {
   const [products, setProducts] = useState<Product[] | null>(null);
   const [loadError] = useState<string | null>(null);
   const [cart, setCart] = useState<Cart>(readCart);
-  const [customer, setCustomer] = useState<CheckoutCustomer>({
-    name: "",
-    phone: "",
+  const { user } = useAuth();
+  // Prefill from the logged-in user. The session only has name and phone,
+  // so email and city stay blank for the customer to fill in.
+  const [customer, setCustomer] = useState<CheckoutCustomer>(() => ({
+    name: user?.fullName ?? "",
+    phone: user?.phone ?? "",
     email: "",
     city: "",
-  });
+  }));
+
+  // If the user logs in while this page is open, fill only the empty fields
+  // so anything they already typed is kept.
+  const userName = user?.fullName;
+  const userPhone = user?.phone;
+  useEffect(() => {
+    if (!userName && !userPhone) return;
+    setCustomer((c) => ({
+      ...c,
+      name: c.name || userName || "",
+      phone: c.phone || userPhone || "",
+    }));
+  }, [userName, userPhone]);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
