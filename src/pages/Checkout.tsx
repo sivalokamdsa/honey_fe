@@ -121,7 +121,7 @@ export default function Checkout() {
   function validate(): boolean {
     const errs: Record<string, string> = {};
     if (!customer.name.trim()) errs.name = "Please enter your name.";
-    if (!/^\d{10,13}$/.test(customer.phone.trim()))
+    if (!/^\+?\d{10,13}$/.test(customer.phone.trim()))
       errs.phone =
         "Enter a 10-digit phone number with or without country code.";
     if (customer.email && !/^\S+@\S+\.\S+$/.test(customer.email))
