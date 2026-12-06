@@ -52,8 +52,8 @@ export default function Checkout() {
   const [customer, setCustomer] = useState<CheckoutCustomer>(() => ({
     name: user?.fullName ?? "",
     phone: user?.phone ?? "",
-    email: "",
-    city: "",
+    email: user?.email ?? "",
+    city: user?.city ?? "",
   }));
 
   // If the user logs in while this page is open, fill only the empty fields
@@ -227,14 +227,6 @@ export default function Checkout() {
         <h1>చెక్అవుట్</h1>
         <p className="tag">Checkout · Secure payment via Razorpay</p>
       </Header>
-      {/* <header className="hero">
-        <div className="hero-inner">
-          <div className="hero-drop" />
-          <h1>చెక్అవుట్</h1>
-          <p className="tag">Checkout · Secure payment via Razorpay</p>
-        </div>
-      </header> */}
-
       <main>
         {success ? (
           <div className="checkout-card success">
