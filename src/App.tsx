@@ -11,6 +11,7 @@ import AdminOrders from "./pages/AdminOrders";
 import Contact from "./pages/Contact";
 import ChangePassword from "./pages/ChangePassword";
 import RequireAuth from "./auth/RequireAuth";
+import AboutUs from "./pages/AboutUs";
 
 // Access rules:
 //   public      : /, /intro, /register, /login, /contact
@@ -24,6 +25,7 @@ export default function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="/about-us" element={<AboutUs />} />
 
       <Route
         path="/beekeeping"

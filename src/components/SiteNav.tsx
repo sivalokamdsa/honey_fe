@@ -138,6 +138,7 @@ export default function SiteNav({ sections = [] }: Props) {
           )}
         </div>
         <NavLink to="/checkout">Checkout</NavLink>
+        <NavLink to="/about-us">About Us</NavLink>
 
         <button
           type="button"
