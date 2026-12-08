@@ -1,0 +1,68 @@
+.my-orders-card {
+  max-width: 720px;
+}
+
+.my-orders-empty {
+  text-align: center;
+}
+
+.my-orders-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.my-order {
+  border: 1px solid var(--honey-line);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.my-order-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.my-order-id {
+  font-weight: 600;
+  color: var(--honey-maroon);
+}
+
+.my-order-status {
+  font-size: 14px;
+}
+
+.my-order-date {
+  margin: 4px 0 12px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.my-order-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.my-order-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.my-order-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--honey-line);
+}

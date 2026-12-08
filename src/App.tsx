@@ -12,10 +12,11 @@ import Contact from "./pages/Contact";
 import ChangePassword from "./pages/ChangePassword";
 import RequireAuth from "./auth/RequireAuth";
 import AboutUs from "./pages/AboutUs";
+import MyOrders from "./pages/MyOrders";
 
 // Access rules:
 //   public      : /, /intro, /register, /login, /contact
-//   any user    : /beekeeping, /beekeeping2, /checkout, /change-password
+//   any user    : /beekeeping, /beekeeping2, /checkout, /change-password, /my-orders
 //   admin only  : /admin, /admin/orders
 export default function App() {
   return (
@@ -49,6 +50,15 @@ export default function App() {
           // <RequireAuth>
           <Checkout />
           // </RequireAuth>
+        }
+      />
+
+      <Route
+        path="/my-orders"
+        element={
+          <RequireAuth>
+            <MyOrders />
+          </RequireAuth>
         }
       />
 
