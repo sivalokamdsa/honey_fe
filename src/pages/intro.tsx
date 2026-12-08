@@ -5,7 +5,7 @@ import "./intro.css";
 import Header from "../components/Header";
 
 const sections: SectionLink[] = [
-  { id: "toc", label: "విషయ సూచిక" },
+  { id: "toc", label: "Table Of Contents" },
   // ...Array.from({ length: 16 }, (_, i) => ({
   //   id: `page${i + 1}`,
   //   label: `పేజీ ${i + 1}`,
