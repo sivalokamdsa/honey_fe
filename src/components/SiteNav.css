@@ -17,6 +17,8 @@
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 10px 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
 }
 .site-nav-inner a {
   flex: 0 0 auto;
