@@ -132,9 +132,9 @@ export default function AdminOrders() {
                   </tr>
                 </thead>
                 <tbody>
-                  {orders.map((o) => (
+                  {orders.map((o, index) => (
                     <tr key={o.orderId}>
-                      <td>{o.orderId}</td>
+                      <td>{index + 1}</td>
                       <td>{new Date(o.createdAt).toLocaleString()}</td>
                       <td>{o.customer.name}</td>
                       <td>{o.customer.phone}</td>
