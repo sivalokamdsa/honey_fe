@@ -10,7 +10,7 @@ const pageNumbers = [
 ];
 const sections: SectionLink[] = pageNumbers.map((n) => ({
   id: `page${n}`,
-  label: `పేజీ ${n}`,
+  label: `page ${n}`,
 }));
 
 export default function BeeKeeping() {

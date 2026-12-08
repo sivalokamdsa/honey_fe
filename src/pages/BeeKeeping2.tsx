@@ -5,7 +5,7 @@ import Header from "../components/Header";
 
 const sections: SectionLink[] = Array.from({ length: 5 }, (_, i) => ({
   id: `page${47 + i}`,
-  label: `పేజీ ${47 + i}`,
+  label: `page ${47 + i}`,
 }));
 
 export default function BeeKeeping2() {

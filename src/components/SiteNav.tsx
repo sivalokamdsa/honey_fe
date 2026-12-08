@@ -37,12 +37,8 @@ export default function SiteNav({ sections = [] }: Props) {
 
   return (
     <nav className="site-nav" aria-label="Main">
-      {/* <div id="logo">
-        <img src="/logo.png" alt="" />
-      </div> */}
-
       <div className="site-nav-inner">
-        <NavLink to="/">హోమ్· Home</NavLink>
+        <NavLink to="/">Home</NavLink>
 
         <div
           id="site-nav-links"
@@ -63,7 +59,7 @@ export default function SiteNav({ sections = [] }: Props) {
               {sections.length > 0 && (
                 <div className="nav-menu">
                   <button type="button" className="nav-menu-trigger">
-                    విషయసూచిక · Contents ▾
+                    Contents▾
                   </button>
                   <div className="nav-submenu">
                     {sections.map((s) => (
@@ -80,11 +76,11 @@ export default function SiteNav({ sections = [] }: Props) {
               )}
               <div className="nav-menu">
                 <button type="button" className="nav-menu-trigger">
-                  తేనెటీగల పెంపకం ▾
+                  Bee Keeping ▾
                 </button>
                 <div className="nav-submenu">
-                  <NavLink to="/beekeeping">తేనెటీగల పెంపకం1</NavLink>
-                  <NavLink to="/beekeeping2">తేనెటీగల పెంపకం2</NavLink>
+                  <NavLink to="/beekeeping">Bee Keeping1</NavLink>
+                  <NavLink to="/beekeeping2">Bee Keeping2</NavLink>
                 </div>
               </div>
               <NavLink to="/contact">Service Areas</NavLink>
@@ -94,7 +90,7 @@ export default function SiteNav({ sections = [] }: Props) {
                   {user.fullName}
                 </span>
                 <div className="nav-submenu">
-                  <NavLink to="/my-orders">My Orders</NavLink>
+                  <NavLink to="/my-orders">My Orders</NavLink>f{" "}
                   <NavLink to="/change-password" onClick={() => setOpen(false)}>
                     Change Password
                   </NavLink>
@@ -123,8 +119,8 @@ export default function SiteNav({ sections = [] }: Props) {
                   Account ▾
                 </button>
                 <div className="nav-submenu">
-                  <NavLink to="/register">నమోదు · Register</NavLink>
-                  <NavLink to="/login">లాగిన్ · Login</NavLink>
+                  <NavLink to="/register">Register</NavLink>
+                  <NavLink to="/login">Login</NavLink>
                   <div id="whatsapp">
                     <a
                       href="https://wa.me/918074716323?text=Hi, Let me know the details about honey"
@@ -148,7 +144,7 @@ export default function SiteNav({ sections = [] }: Props) {
           aria-controls="site-nav-links"
           onClick={() => setOpen((o) => !o)}
         >
-          ☰ మెనూ · Menu
+          ☰ Menu
         </button>
       </div>
     </nav>
