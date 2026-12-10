@@ -280,10 +280,31 @@ export default function Checkout() {
                               height="16"
                               aria-hidden="true"
                             >
-                              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
-                              <line x1="12" y1="11" x2="12" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                              <circle cx="12" cy="7.5" r="1.3" fill="currentColor" />
+                              <circle
+                                cx="12"
+                                cy="12"
+                                r="10"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                              />
+                              <line
+                                x1="12"
+                                y1="11"
+                                x2="12"
+                                y2="17"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                              />
+                              <circle
+                                cx="12"
+                                cy="7.5"
+                                r="1.3"
+                                fill="currentColor"
+                              />
                             </svg>
+                            View product image
                           </button>
                         </div>
                         {p.description && (
@@ -394,10 +415,7 @@ export default function Checkout() {
       </main>
 
       {previewProduct && (
-        <div
-          className="modal-backdrop"
-          onClick={() => setPreviewProduct(null)}
-        >
+        <div className="modal-backdrop" onClick={() => setPreviewProduct(null)}>
           <div
             className="modal"
             role="dialog"
@@ -423,7 +441,9 @@ export default function Checkout() {
                 alt={previewProduct.name}
               />
             ) : (
-              <p className="modal-empty">No image available for this product.</p>
+              <p className="modal-empty">
+                No image available for this product.
+              </p>
             )}
           </div>
         </div>
