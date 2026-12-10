@@ -72,6 +72,17 @@ export default function Checkout() {
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
   const [success, setSuccess] = useState<Success | null>(null);
+  const [previewProduct, setPreviewProduct] = useState<Product | null>(null);
+
+  // Close the product image modal with the Escape key.
+  useEffect(() => {
+    if (!previewProduct) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setPreviewProduct(null);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [previewProduct]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -254,7 +265,27 @@ export default function Checkout() {
                   return (
                     <li key={p.id} className="product-row">
                       <div>
-                        <div className="product-name">{p.name}</div>
+                        <div className="product-name">
+                          {p.name}
+                          <button
+                            type="button"
+                            className="info-btn"
+                            onClick={() => setPreviewProduct(p)}
+                            aria-label={`About ${p.name}`}
+                            title="View product image"
+                          >
+                            <svg
+                              viewBox="0 0 24 24"
+                              width="16"
+                              height="16"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
+                              <line x1="12" y1="11" x2="12" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                              <circle cx="12" cy="7.5" r="1.3" fill="currentColor" />
+                            </svg>
+                          </button>
+                        </div>
                         {p.description && (
                           <div className="product-desc">{p.description}</div>
                         )}
@@ -361,6 +392,42 @@ export default function Checkout() {
           </div>
         )}
       </main>
+
+      {previewProduct && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setPreviewProduct(null)}
+        >
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-head">
+              <h3 id="product-modal-title">{previewProduct.name}</h3>
+              <button
+                type="button"
+                className="modal-close"
+                onClick={() => setPreviewProduct(null)}
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </div>
+            {previewProduct.imageUrl ? (
+              <img
+                className="modal-image"
+                src={previewProduct.imageUrl}
+                alt={previewProduct.name}
+              />
+            ) : (
+              <p className="modal-empty">No image available for this product.</p>
+            )}
+          </div>
+        </div>
+      )}
     </>
   );
 }

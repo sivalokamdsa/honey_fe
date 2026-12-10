@@ -18,9 +18,10 @@ Baseline: `npm run lint` and `npx tsc -p tsconfig.app.json --noEmit` both pass o
 
 ## Architecture
 
-Single-page React 19 app with nine routes, using `react-router-dom` with `HashRouter` (URLs look like `/#/register`, so static hosting needs no rewrite rules):
+Single-page React 19 app with about a dozen routes, using `react-router-dom` with `HashRouter` (URLs look like `/#/register`, so static hosting needs no rewrite rules):
 
-- `src/App.tsx` — `/` renders `pages/Home`, `/intro` renders `pages/intro` (the book's table of contents, which links into the beekeeping pages), `/beekeeping` renders `pages/BeeKeeping`, `/beekeeping2` renders `pages/BeeKeeping2`, `/register` renders `pages/Register`, `/checkout` renders `pages/Checkout` (see Checkout below), `/login` renders `pages/Login`, `/contact` renders `pages/Contact` (state/location dropdowns; loads `GET /api/v1/contacts` via `src/api/contacts.ts`. When the API fails or returns no states, dev shows the dummy data in `src/data/contacts.ts`, and production shows an error instead), `/admin` renders `pages/Admin`.
+- `src/App.tsx` — `/` renders `pages/Home`, `/intro` renders `pages/intro` (the book's table of contents, which links into the beekeeping pages), `/beekeeping` renders `pages/BeeKeeping`, `/beekeeping2` renders `pages/BeeKeeping2`, `/register` renders `pages/Register`, `/checkout` renders `pages/Checkout` (see Checkout below), `/login` renders `pages/Login`, `/contact` renders `pages/Contact` (state/location dropdowns; loads `GET /api/v1/contacts` via `src/api/contacts.ts`. When the API fails or returns no states, dev shows the dummy data in `src/data/contacts.ts`, and production shows an error instead), `/about-us` renders `pages/AboutUs`, `/my-orders` renders `pages/MyOrders` (see `docs/MY_ORDERS.md`, `src/api/orders.ts`), `/change-password` renders `pages/ChangePassword`, `/admin` renders `pages/Admin`, `/admin/orders` renders `pages/AdminOrders`.
+- `src/components/Header.tsx` — a separate header component (not the same as `SiteNav`).
 - `src/pages/Home.tsx` — the Telugu honey guide. Prose and tables are inline JSX; long lists come from `src/data/recipes.ts`, `src/data/remedies.ts`, and `src/data/beauty.ts`. Styles are in `Home.css`, on top of `index.css` (palette, hero, footer).
 - `src/pages/BeeKeeping.tsx` (~2,500 lines) and `src/pages/BeeKeeping2.tsx` are page-by-page notes from a beekeeping book. Each book page is a section with id `page<N>`. The submenu list is generated from page numbers at the top of each file (`BeeKeeping` skips page 26, which does not exist). Both files reuse `Register.css` for styling.
 - `src/components/SiteNav.tsx` — shared sticky nav used by every page. It takes an optional `sections` prop for the submenu. The nav is responsive and has a hamburger menu (`☰ మెనూ · Menu`). On pages with sections, links scroll with `scrollIntoView`, because `href="#section"` would clash with the hash router. `SiteNav.css` holds its styles. `src/components/Header.tsx` is a separate header component.
@@ -51,11 +52,11 @@ Checkout (`/checkout`) is a cart plus Razorpay payment flow. The full design, ba
 - `src/api/client.ts` builds the `Authorization: Bearer <token>` header (`authHeaders()`). Requests that need auth must spread it into their headers: `checkout.ts` and `admin.ts` do.
 - On a 401 from an authenticated request, `notifyIfUnauthorized()` fires the `auth:unauthorized` event and the provider logs the user out. Don't handle 401 by clearing storage yourself.
 - `src/auth/AuthContext.tsx` (`AuthProvider`, mounted in `main.tsx`) holds the session in React state. Read it with `useAuth()` from `src/auth/useAuth.ts`. The context object itself is in `src/auth/context.ts`, which keeps the provider file Fast-Refresh safe.
-- Route guard: `src/auth/RequireAuth.tsx` is written (logged-out visitors go to `/login` with `state.from` set, and a logged-in user without the required role goes to `/`), but its usage in `src/App.tsx` is **commented out**. Right now no route is guarded in the UI. Re-enable the wrappers before relying on any page being hidden.
+- Route guard: `src/auth/RequireAuth.tsx` (logged-out visitors go to `/login` with `state.from` set, and a logged-in user without the required role goes to `/`). It wraps every protected route in `src/App.tsx` except `/checkout`, whose wrapper is **commented out**, so checkout is currently reachable by anyone. Re-enable it before relying on checkout being hidden.
 - Access rules (keep the comment in `App.tsx` in sync with the intended rules, not the current state):
-  - Public: `/`, `/intro`, `/register`, `/login`, `/contact`.
-  - Any logged-in user: `/beekeeping`, `/beekeeping2`, `/checkout`.
-  - Admin only: `/admin` (lists registrations from `GET /api/v1/admin/registrations`, `src/api/admin.ts`).
+  - Public: `/`, `/intro`, `/register`, `/login`, `/contact`, `/about-us`.
+  - Any logged-in user: `/beekeeping`, `/beekeeping2`, `/checkout`, `/my-orders`, `/change-password`.
+  - Admin only: `/admin` (lists registrations from `GET /api/v1/admin/registrations`, `src/api/admin.ts`), `/admin/orders`.
 - The `/admin` route guard is UI only. The backend must check the role on every admin endpoint. Hiding a page is not access control.
 - Logout is client-side only: it clears the stored session. There is no logout endpoint call.
 
@@ -74,7 +75,7 @@ Checkout (`/checkout`) is a cart plus Razorpay payment flow. The full design, ba
 ## Known leftovers
 
 - `README.md` is still the Vite template boilerplate.
-- Route guards are disabled in `src/App.tsx` (see Auth and roles). `/checkout` and `/admin` are reachable by anyone until the wrappers are restored.
+- The `/checkout` route guard is disabled in `src/App.tsx` (see Auth and roles), so checkout is reachable by anyone until it is restored.
 - `Checkout.tsx` always falls back to `sampleProducts` when the products request fails, in every environment, and the error message is never shown. `docs/CHECKOUT.md` section 8 has the intended behavior (DEV-only fallback, visible error). Fixing it needs a `setLoadError` setter, because `loadError` is currently `useState` with the setter discarded.
 - `index.html` declares `<meta name="viewport">` twice. Remove one.
 - `dist/` is a build output, gitignored, and rebuilt by `npm run build`. Don't edit it or treat it as source.
