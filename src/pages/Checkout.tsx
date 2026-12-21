@@ -54,6 +54,7 @@ export default function Checkout() {
     phone: user?.phone ?? "",
     email: user?.email ?? "",
     city: user?.city ?? "",
+    address: user?.address ?? "",
   }));
 
   // If the user logs in while this page is open, fill only the empty fields
@@ -160,6 +161,7 @@ export default function Checkout() {
           phone: customer.phone.trim(),
           email: customer.email?.trim() || undefined,
           city: customer.city?.trim() || undefined,
+          address: customer.address?.trim() || undefined,
         },
       });
 
@@ -365,6 +367,12 @@ export default function Checkout() {
                   value={customer.city ?? ""}
                   error={fieldErrors.city}
                   onChange={(v) => updateCustomer("city", v)}
+                />
+                <Field
+                  label="Address"
+                  value={customer.address ?? ""}
+                  error={fieldErrors.address}
+                  onChange={(v) => updateCustomer("address", v)}
                 />
 
                 {payError && <div className="form-error">{payError}</div>}

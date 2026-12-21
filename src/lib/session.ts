@@ -7,6 +7,7 @@ export type AuthUser = {
   role: Role;
   email: string;
   city: string;
+  address: string;
 };
 
 export type Session = {

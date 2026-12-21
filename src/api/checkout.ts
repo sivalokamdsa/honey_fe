@@ -11,6 +11,7 @@ export type CheckoutCustomer = {
   phone: string;
   email?: string;
   city?: string;
+  address?: string;
 };
 
 export type CreateOrderInput = {
