@@ -28,6 +28,7 @@ function toSession(raw: unknown, status: number): Session {
       phone: String(u.phone ?? ""),
       email: String(u.email ?? ""),
       city: String(u.city ?? ""),
+      address: String(u.address ?? ""),
 
       // The server sends "USER" / "ADMIN"; compare case-insensitively.
       role: String(u.role ?? "").toLowerCase() === "admin" ? "admin" : "user",
