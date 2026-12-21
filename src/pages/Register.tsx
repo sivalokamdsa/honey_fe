@@ -140,6 +140,7 @@ export default function Register() {
                   <textarea
                     value={form.address}
                     rows={4}
+                    cols={10}
                     onChange={(e) => update("address", e.target.value)}
                   />
                 </Field>
