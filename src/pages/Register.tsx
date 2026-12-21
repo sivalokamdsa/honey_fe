@@ -16,6 +16,7 @@ const emptyForm: RegistrationInput = {
   phone: "",
   email: "",
   city: "",
+  address: "",
   password: "",
   consent: false,
 };
@@ -130,6 +131,15 @@ export default function Register() {
                     autoComplete="address-level2"
                     value={form.city}
                     onChange={(e) => update("city", e.target.value)}
+                  />
+                </Field>
+              </div>
+
+              <div className="field-row">
+                <Field label="Address" error={errors.address}>
+                  <textarea
+                    value={form.address}
+                    onChange={(e) => update("address", e.target.value)}
                   />
                 </Field>
               </div>

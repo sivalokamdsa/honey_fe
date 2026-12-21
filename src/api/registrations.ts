@@ -3,6 +3,7 @@ export type RegistrationInput = {
   phone: string;
   email?: string;
   city?: string;
+  address?: string;
   password: string;
   consent: boolean;
 };
