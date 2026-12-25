@@ -86,11 +86,11 @@ export default function Login() {
                 <input
                   type="tel"
                   inputMode="tel"
-                  autoComplete="username"
+                  autoComplete="tel"
                   placeholder="98765 43210"
                   value={phone}
                   onChange={(e) => {
-                    setPhone(e.target.value);
+                    setPhone(e.target.value.replace(/\D/g, ""));
                     setErrors((x) => ({ ...x, phone: "" }));
                   }}
                 />
