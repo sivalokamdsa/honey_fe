@@ -162,8 +162,12 @@
     align-items: stretch;
     gap: 4px;
     margin: 0;
-    max-height: calc(100vh - 56px);
+    height: 80vh;
+    height: 80dvh;
+    max-height: 80vh;
+    max-height: 80dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 8px 16px 16px;
     background: #2a1a0c;
     border-bottom: 1px solid rgba(232, 167, 61, 0.35);
