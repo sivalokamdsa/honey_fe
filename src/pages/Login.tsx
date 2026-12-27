@@ -87,6 +87,7 @@ export default function Login() {
                   type="tel"
                   inputMode="tel"
                   autoComplete="tel"
+                  name="phone"
                   placeholder="98765 43210"
                   value={phone}
                   onChange={(e) => {
